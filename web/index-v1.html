@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1120">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MailMind · 邮件关键信息</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">M</div>
+    <div>
+      <h1 id="appTitle">MailMind</h1>
+      <p class="sub"><span id="modelName">GLM · 只读整理</span></p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="tabs capsule" id="tabs">
+  <button class="tab active" data-tab="digest">摘要</button>
+  <button class="tab" data-tab="list">邮件</button>
+  <button class="tab" data-tab="log">记录</button>
+</nav>
+
+<main id="viewDigest" class="view">
+  <section class="hero capsule card-hero">
+    <div class="hero-top">
+      <span class="kicker" id="digestDate">今天</span>
+      <span class="pill" id="noisePill" hidden></span>
+    </div>
+    <p class="headline" id="headline">加载中…</p>
+    <div class="bar" id="catBar"></div>
+  </section>
+  <div id="digestSections"></div>
+</main>
+
+<main id="viewList" class="view" hidden>
+  <div class="searchWrap capsule">
+    <input id="q" type="search" placeholder="搜发件人、主题、摘要…" autocomplete="off">
+  </div>
+  <div class="chips" id="catChips"></div>
+  <div class="chips small" id="actChips"></div>
+  <div id="mailList"></div>
+</main>
+
+<main id="viewLog" class="view" hidden>
+  <section class="capsule panel">
+    <div class="panel-head">
+      <span>扫描记录</span>
+      <button id="scanBtn" class="mini">扫描收件箱</button>
+    </div>
+    <pre id="logBox" class="log">还没有扫描记录。点右上角开始。</pre>
+    <p class="hint" id="cfgHint"></p>
+  </section>
+</main>
+
+<div class="fab" id="fab" hidden><span>开始扫描</span></div>
+
+<footer class="foot">MailMind · 本地运行 · 邮件内容只经过你自己的 GLM Key</footer>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

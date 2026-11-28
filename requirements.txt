@@ -1,0 +1,4 @@
+flask>=3.0
+requests>=2.31
+PyYAML>=6.0
+PySide6-Essentials>=6.5   # 只在用桌面浮窗时才需要

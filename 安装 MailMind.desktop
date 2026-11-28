@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=安装 MailMind
+Comment=双击安装 MailMind（会打开终端）
+Exec=bash -c 'cd "$(dirname "%k")" && bash ./install.sh; echo; read -rp "按回车关闭…"'
+Icon=mail-message-new
+Terminal=true
+Categories=Utility;

@@ -1,0 +1,61 @@
+app:
+  title: MailMind
+  host: 0.0.0.0          # 手机连同一个 Wi-Fi 就能访问
+  port: 8000
+  timezone: Asia/Shanghai
+  theme: mist            # mist / celadon / orchid / amber，网页与浮窗共用
+
+llm:
+  provider: glm
+  base_url: https://open.bigmodel.cn/api/paas/v4
+  model: glm-4.5-flash        # 免费档；想更准换成 glm-4.6
+  max_tokens: 1024             # 抽取任务 1024 足够；再大是浪费
+  thinking: disabled          # glm-4.5 系列默认会思考，抽字段不需要，关掉省一半 token
+  temperature: 0.2
+  timeout: 60
+  concurrency: 1              # 免费档并发别开高
+  min_interval_sec: 1.5       # 两次请求的基准间隔
+  jitter: [0.85, 1.75]        # 实际间隔 = 基准 * 这个区间内的随机数，别让节奏太像机器
+  long_pause_every: 15        # 每 15 封插一次 6~18 秒长停顿
+  max_retries: 5
+  body_chars: 1200            # 正文只送前 1200 字，省 token
+  skip_keywords:              # 命中就直接跳过，不调模型（验证码这类没整理价值）
+    - 验证码
+    - 校验码
+    - verification code
+    - 动态密码
+
+accounts:
+  - name: qq
+    host: imap.qq.com
+    port: 993
+    ssl: true
+    user: ""                 # 换成你自己的 QQ 邮箱地址
+    password_env: QQ_IMAP_PASS # 指向 .env 里的变量名；值是授权码，不是登录密码
+    folders: [INBOX]
+    enabled: false           # 填了地址再改成 true
+
+  - name: "163"
+    host: imap.163.com
+    port: 993
+    ssl: true
+    user: ""
+    password_env: NETEASE_IMAP_PASS
+    folders: [INBOX]
+    enabled: false
+
+categories: [通知, 账单, 课程, 工作, 订阅, 垃圾, 私人]
+
+scan:
+  since_days: 30              # 首次全量只回看 30 天，避免一上来轰穿限流
+  batch: 20                   # 每批取多少封
+  skip_large_kb: 1500         # 超过这个体积跳过（多半是带大附件的通知）
+  dedupe: true                # 同发件人同主题只分析第一封，回复/转发类不折叠
+  skip_senders:               # 命中就完全不调模型。刷屏类服务放这里，比如监控告警
+    # - 野生青年
+
+archive:
+  enabled: false              # 默认只读。确认分类准了再开
+  folder_map:
+    订阅: 订阅箱
+    垃圾: 归档
